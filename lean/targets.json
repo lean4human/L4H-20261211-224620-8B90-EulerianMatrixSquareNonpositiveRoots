@@ -24,6 +24,30 @@
           "value": "这个猜想询问，对欧拉三角的每个行生成多项式施加欧拉变换后，所得多项式的根是否全为非正实数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first row polynomial is constant one. For every positive row the constant coefficient vanishes. Each diagonal entry is one, so the matrix square row has the row index as its degree. The inequality admits the root zero.",
+        "correspondence": {
+          "conclusion": "Every such complex zero has imaginary part zero and real part at most zero. Together these conditions express the paper conclusion of only real nonpositive roots.",
+          "correspondence": "The Lean base case and guarded successor implement the counting recurrence and triangular boundaries. A sum over the inclusive triangular interval forms the ordinary product coefficient, and the outer finite sum evaluates the row polynomial at the complex argument.",
+          "definitions": "Page Ten defines the Eulerian entries using permutations with one fewer descent than the column number and gives the entry recurrence and initial triangle. Section Three on page Six gives the row generating polynomial rule for the ordinary product of two lower triangular matrices.",
+          "hypotheses": "Take any natural row index and any complex value at which the squared-row polynomial vanishes. The natural indices and triangular boundary conventions define the Eulerian entries for all pairs of indices.",
+          "reviewer": "site-review-9HqVnpllt-A7tOREXrFZcUA5mJziDvvQhrlJqx8aPEI",
+          "scope": "This is the Eulerian clause of the conjecture by Jianxi Mao and Lijie Wang. The paper gives a second clause about the path-count Delannoy square and separately asks for conditions on the Delannoy transformation on page Ten.",
+          "source_statement": "In Section Four on page Eleven of the fixed preprint, Conjecture Four dot One asks for only real nonpositive roots of the Eulerian and Delannoy matrix square row generating polynomials. The registered statement is the full Eulerian clause."
+        },
+        "dependencies": "The formal target imports Mathlib and uses natural recursion, finite intervals, complex arithmetic and complex projections. The mathematical interpretation uses the Eulerian recurrence on page Ten and the product identity in Lemma Three dot One. The target is the original conjecture.",
+        "domains": "The row, column and summation indices are natural numbers, and the coefficients of the matrix are natural counts. Coefficients are cast to the complex numbers for polynomial evaluation. Real and imaginary parts of a zero are real numbers.",
+        "evidence": {
+          "audit_sha256": "9fff384eddab1f373433025819d54fa911723132717b6a6782cde7cb39098fe5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6d92521ab7d2e65dc81c1866e3c403d23ff5d0d5acebdb0f613a515a61292c23"
+        },
+        "nonvacuity": "The first positive row polynomial is the variable itself, and therefore the root premise is satisfied at zero. Every positive row also has a zero at the origin. The row polynomials are monic and each is a genuine polynomial of its specified degree.",
+        "preparer": "site-publication-aeea5c9b0a94122646d13bddb53ee62fb9ce3191",
+        "reviewer": "site-review-9HqVnpllt-A7tOREXrFZcUA5mJziDvvQhrlJqx8aPEI",
+        "source_sha256": "7800f5e0e8943f3f27de6a06502eeb155c35f36e09d163dfb74d0c15cd118f88",
+        "target_digest": "567f268635abe8f8c7d61710fe96e40ec0931c59a5c749812d59c8a3832e0d50"
+      },
       "source": {
         "authors": [
           "Jianxi Mao",
@@ -35,7 +59,7 @@
         "revision": "aeea5c9b0a94122646d13bddb53ee62fb9ce3191",
         "sha256": "7800f5e0e8943f3f27de6a06502eeb155c35f36e09d163dfb74d0c15cd118f88"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "567f268635abe8f8c7d61710fe96e40ec0931c59a5c749812d59c8a3832e0d50"
     }
   }
