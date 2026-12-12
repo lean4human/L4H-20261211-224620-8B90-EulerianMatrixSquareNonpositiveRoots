@@ -32,11 +32,11 @@
         "locator": "Section Four, page Eleven, Eulerian matrix square clause of Conjecture Four dot One. The Eulerian triangle is defined on page Ten.",
         "path": "README.md",
         "prior_credit": "Jianxi Mao and Lijie Wang posed this Eulerian matrix square conjecture in The Narayana transformation.",
-        "revision": "d6056c7483446f622fd9e3aee82bb38f9b02cae0",
-        "sha256": "b0829f63df7fe0e9d7396f17d75f3a23ce1393a8bf15adf8dc76c3d2ef3b7749"
+        "revision": "7f5528f327f344a701a4bb3d08118ffabef542f3",
+        "sha256": "2918bec6ac29da2663ff22083b0fdeabf8b645ab513e6380159753ed7d57a0ef"
       },
       "state": "preparing",
-      "target_digest": "5a4ad2ff4b4513871a1d241cb6866b778cdb14908de5e1329285d6a0d83799f3"
+      "target_digest": "7390df3b7fdb4d6929bf3c60a67055744f793875be6db586c4a21582de9d81ef"
     }
   }
 }
