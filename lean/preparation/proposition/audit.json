@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The single permutation of one item has zero descents and yields entry one in the first positive column. Row zero is fixed separately by its initial condition.",
+      "clause": "eulerian-counting-definition",
+      "conclusion": "The first coefficient counts insertion positions that add one descent, and the second counts insertions preserving the descent count. This gives the same natural entries by induction on the row.",
+      "definitions": "A descent is a strictly decreasing neighboring pair of values, and the column index is one greater than the number of descents. The counting recurrence uniquely determines these entries from row zero.",
+      "dependencies": "For rows beyond the first positive row, inserting the largest element gives the recurrence on page Ten. In the first positive row the recurrence gives one, matching the sole one item permutation.",
+      "hypotheses": "A positive row and a supported column are the counting range. The use of the previous column and row in Lean is guarded by that supported range.",
+      "nonvacuity": "Every supported positive row has a permutation in its last column, namely the decreasing permutation with exactly one fewer descent than the row size.",
+      "quantifiers": "For each positive row and each column from one through that row index, the source count ranges over permutations of the initial segment of that length.",
+      "scope_and_credit": "The counting convention is the Eulerian number definition given by Jianxi Mao and Lijie Wang on page Ten of the fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The corner entry is one. In a positive row the zeroth column is zero and the column equal to the row remains inside the recurrence range.",
+      "clause": "eulerian-triangular-boundaries",
+      "conclusion": "The base function and the fallback zero branch produce exactly the advertised lower triangular support and initial values.",
+      "definitions": "The zeroth row consists of a single unit entry at column zero. Each positive row begins with a zero entry at column zero and vanishes strictly above the diagonal.",
+      "dependencies": "The boundary conventions are read from the lower triangular array displayed on page Ten and implemented by the base case and conditional of natural recursion.",
+      "hypotheses": "The zero row is treated by the base function. For a positive row, a column of zero or one above the row index falls outside the guarded recurrence.",
+      "nonvacuity": "Row zero contains the unit entry and each diagonal entry remains one by the recurrence, giving a nonzero polynomial in every squared row.",
+      "quantifiers": "The initial row specifies its value at every natural column. The successor branch specifies every column of every positive row, including both classes outside the supported range.",
+      "scope_and_credit": "These boundary choices are those of the classical Eulerian triangle displayed in the original paper and used in the frozen Eulerian square.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first positive column the previous zeroth column is available. At the diagonal the previous entry in the current column vanishes and the coefficient of the previous diagonal entry is one.",
+      "clause": "eulerian-recurrence",
+      "conclusion": "The first predecessor factor is multiplied by the successor row index minus the column index plus one. The second factor is multiplied by the column index.",
+      "definitions": "The Lean recursion variable names the predecessor row. The first previous entry uses the preceding column and the second uses the current column.",
+      "dependencies": "Page Ten gives the two term recurrence. The guarded predecessor accesses and the base row make the recursive definition a closed function of the two natural indices.",
+      "hypotheses": "The column is positive and no larger than the successor row. Consequently natural subtraction in the coefficient and column index agrees with the corresponding ordinary nonnegative differences.",
+      "nonvacuity": "At the first successor row and first column the first summand contributes one from the base and the second contributes zero.",
+      "quantifiers": "The recurrence is used for every positive successor row and every column from one through that successor index.",
+      "scope_and_credit": "The step reproduces the recurrence printed for the Eulerian numbers by Mao and Wang with the Lean variable shifted by one to index the successor row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row zero both sums have one index, contributing the constant one. The last column of any row has one intermediate index, yielding the square of the diagonal entry.",
+      "clause": "ordinary-square-row-polynomial",
+      "conclusion": "The two sums calculate the ordinary matrix square row polynomial with the same factor order and power as in the frozen manuscript. Natural to complex casts preserve the entries and their products.",
+      "definitions": "Lower triangularity restricts the ordinary square coefficient to the inclusive interval between the column and row. Each product coefficient is paired with the power indexed by its column.",
+      "dependencies": "The definition uses finite intervals and complex operations in Mathlib. The arithmetic correspondence follows from the direct product row identity in Lemma Three dot One on page Six.",
+      "hypotheses": "Only the triangular support of the fixed Eulerian array is needed to restrict the matrix product sum. This support follows from its defining cases.",
+      "nonvacuity": "For every row the coefficient of the highest displayed power is one, so the finite sum does represent a nonzero polynomial of the specified degree.",
+      "quantifiers": "For each natural row and complex argument, the outer sum visits every column from zero through the row, and the inner sum visits every intermediate index from that column through the row.",
+      "scope_and_credit": "The formula specializes Mao and Wang’s ordinary product row computation to two copies of the Eulerian triangle. It covers the square of that array.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth row is the constant one and has no zeros. In every positive row the constant coefficient vanishes, so the allowed point zero is attained.",
+      "clause": "universal-nonpositive-real-roots",
+      "conclusion": "Every such zero has imaginary part zero and real part at most zero. The weak inequality retains the original conclusion at zero.",
+      "definitions": "The antecedent is vanishing of the squared row polynomial at the bound complex argument. The imaginary and real components give the stated description of the nonpositive real axis.",
+      "dependencies": "The conclusion is stated entirely through the locally defined row polynomial and Mathlib complex components. The reported finite computations do not serve as assumptions.",
+      "hypotheses": "The frozen implication assumes exactly that the complex argument is a zero of the relevant row polynomial. The Eulerian counts and the square are defined in the proposition.",
+      "nonvacuity": "The first positive row already has the zero root, and the universal implication has instances with a satisfied antecedent in all positive rows.",
+      "quantifiers": "The final universal binders range over all natural rows and every complex number, so the assertion covers all zeros in every row.",
+      "scope_and_credit": "The statement is the Eulerian matrix square clause of Conjecture Four dot One, posed by Jianxi Mao and Lijie Wang on page Eleven of the fixed preprint.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "247a0d7db528cae483a6451d0048eaeb47d604987b7d26b8a50743cede0c6fc7",
+  "repository": "lean4human/L4H-20261211-224620-8B90-EulerianMatrixSquareNonpositiveRoots",
+  "reviewer_operation": "site-review-FoyBJ4EgrtZwN7h6hYw6HzYhQzK0f5HM0LlhLjF3A88",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete Eulerian matrix square clause of Conjecture Four dot One on page Eleven is covered by the five anchored obligations. The page Ten counting convention, the row zero and triangular boundaries, and the successor recurrence specify the entries. The ordinary product computation in Lemma Three dot One on page Six specifies both sums and their limits. The final implication covers every natural row and all its complex zeros, with imaginary part zero and real part at most zero. The Delannoy square is the other clause in the same conjecture, and the preceding Delannoy transformation question on page Ten asks for conditions on general inputs.",
+  "source_digest": "b0829f63df7fe0e9d7396f17d75f3a23ce1393a8bf15adf8dc76c3d2ef3b7749",
+  "target_id": "proposition"
+}
