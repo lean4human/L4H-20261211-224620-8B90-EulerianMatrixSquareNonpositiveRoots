@@ -24,6 +24,30 @@
           "value": "这个猜想询问，对欧拉三角的每个行生成多项式施加欧拉变换后，所得多项式的根是否全为非正实数。"
         }
       },
+      "review": {
+        "boundary_cases": "The zeroth row polynomial equals one. Every positive row has zero constant term and diagonal coefficient one. Thus positive rows admit the zero root and the nonpositive conclusion includes it.",
+        "correspondence": {
+          "conclusion": "A complex root must have imaginary part zero and real part less than or equal to zero. This is exactly membership in the nonpositive real axis.",
+          "correspondence": "For the successor row, the recurrence uses the previous row with the same column and with its predecessor. The finite sums are over the columns of the row and the inclusive intermediate interval of the matrix product. Complex casts preserve the natural entries before multiplication.",
+          "definitions": "The page Ten Eulerian numbers count permutations by one fewer descent than the column index. The Lean recursion uses the stated initial row, triangular support, and recurrence. Lemma Three dot One supplies the product row formula on page Six.",
+          "hypotheses": "The Eulerian array is fixed by its definition. For a natural row index and a complex argument, vanishing of that row polynomial is the sole premise of the root implication.",
+          "reviewer": "site-review-FoyBJ4EgrtZwN7h6hYw6HzYhQzK0f5HM0LlhLjF3A88",
+          "scope": "This frozen proposition covers the Eulerian clause for every natural row. The Delannoy square clause and the question about preservation by the Delannoy transformation have their own source coordinates.",
+          "source_statement": "Section Four of the fixed preprint names the Eulerian triangle on page Ten and asks in Conjecture Four dot One on page Eleven whether its ordinary matrix square has only real nonpositive row polynomial zeros."
+        },
+        "dependencies": "The definition imports Mathlib for natural recursion, finite sums, complex arithmetic and components. The source comparison uses the Eulerian recurrence and the direct matrix product computation on page Six.",
+        "domains": "The Eulerian row and column indices and the intermediate matrix index are natural numbers. Entries are natural counts and are embedded into the complex numbers before evaluation.",
+        "evidence": {
+          "audit_sha256": "7ce4356b104f848e04ad748641f3a110deb2b3475e8f408fabaeb7fdccc62666",
+          "owner_pull_request": 2,
+          "proposal_sha256": "247a0d7db528cae483a6451d0048eaeb47d604987b7d26b8a50743cede0c6fc7"
+        },
+        "nonvacuity": "For example the first squared row is the monomial of degree one, so the premise holds at zero. Row zero has no roots and the quantification still includes it.",
+        "preparer": "site-publication-d6056c7483446f622fd9e3aee82bb38f9b02cae0",
+        "reviewer": "site-review-FoyBJ4EgrtZwN7h6hYw6HzYhQzK0f5HM0LlhLjF3A88",
+        "source_sha256": "b0829f63df7fe0e9d7396f17d75f3a23ce1393a8bf15adf8dc76c3d2ef3b7749",
+        "target_digest": "5a4ad2ff4b4513871a1d241cb6866b778cdb14908de5e1329285d6a0d83799f3"
+      },
       "source": {
         "authors": [
           "Jianxi Mao",
@@ -35,7 +59,7 @@
         "revision": "d6056c7483446f622fd9e3aee82bb38f9b02cae0",
         "sha256": "b0829f63df7fe0e9d7396f17d75f3a23ce1393a8bf15adf8dc76c3d2ef3b7749"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5a4ad2ff4b4513871a1d241cb6866b778cdb14908de5e1329285d6a0d83799f3"
     }
   }
