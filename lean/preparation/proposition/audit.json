@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Row one contains a single permutation with zero descents. The initialized unit supplies this count through the recurrence.",
+      "clause": "eulerian-counting-definition",
+      "conclusion": "The initialized recurrence uniquely determines the counts. After row one, insertion of the new largest value into a descent gap or after the last entry preserves the descent count. Each other slot adds a descent.",
+      "definitions": "A descent is an adjacent drop in the permutation values. The entry counts permutations with exactly one fewer descent than the column index.",
+      "dependencies": "The recursive definition calls only entries of the preceding row. The descent interpretation and recurrence are given on page ten.",
+      "hypotheses": "The positive row and permitted column specify where the descent count applies. The remaining entries follow from the triangular boundaries.",
+      "nonvacuity": "The increasing permutation has zero descents in every positive size, so column one has an entry of one in each positive row.",
+      "quantifiers": "The count applies to every positive row and every column from one through that row index.",
+      "scope_and_credit": "The classical Eulerian triangle and the shift by one in the descent count follow Mao and Wang’s conventions on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal stays inside the guard, as does column one for all positive rows. Only row zero has a nonzero entry at column zero.",
+      "clause": "eulerian-triangular-boundaries",
+      "conclusion": "The array has a unit at the top left and zeros elsewhere in row zero, below that unit in column zero, and above the diagonal.",
+      "definitions": "Natural recursion initializes column zero of row zero to one and all its other entries to zero. The successor guard implements the positive-row support.",
+      "dependencies": "The boundaries use only natural indices and ordinary equality and order. The lower triangular array on page ten gives the source convention.",
+      "hypotheses": "The base rule applies at row zero. For positive rows the guard requires the column to lie between one and the row index, inclusive.",
+      "nonvacuity": "The initial unit and the positive row-one entry show that the boundary conditions allow a nonzero array.",
+      "quantifiers": "The initial row is defined for every natural column. The positive-row boundary applies to column zero and each column strictly above the row index.",
+      "scope_and_credit": "These are the triangular conventions for Mao and Wang’s Eulerian array. All column positions in the statement and the sums are natural numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first positive column the preceding column is zero. At the diagonal the same-column predecessor is beyond its row. The base unit supplies the entry one in row one.",
+      "clause": "eulerian-recurrence",
+      "conclusion": "The preceding column of the preceding row has weight equal to the new row index minus the column plus one. The same column of the preceding row has weight equal to the column index.",
+      "definitions": "The successor row index is the predecessor index plus one. The first weight is the successor row index minus the column index plus one.",
+      "dependencies": "The successor step uses the preceding row and natural addition and multiplication. The recurrence requires no root properties.",
+      "hypotheses": "The guard ensures that each decremented index is positive and the column is at most the new row, so natural subtraction gives the stated values.",
+      "nonvacuity": "Both positive entries of row two equal one, agreeing with the two permutations of size two and the displayed array.",
+      "quantifiers": "For every positive row and positive column at most that row index, the recurrence uses the preceding row.",
+      "scope_and_credit": "The weights and the shifted column convention are the Eulerian recurrence printed on page ten of the Mao and Wang preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row zero both sums have only the index zero and yield the constant one. At the diagonal the inner sum consists of the diagonal product.",
+      "clause": "ordinary-square-row-polynomial",
+      "conclusion": "The two sums evaluate the row polynomial of the ordinary square. The natural embedding into the complex numbers preserves multiplication, giving the intended coefficient for each index.",
+      "definitions": "Each inner product pairs the row n, column j entry with the row j, column k entry. The outer sum weights the resulting coefficient by the argument raised to the column index.",
+      "dependencies": "The expression uses natural multiplication followed by the complex cast, finite sums and complex powers. Lemma Three dot One gives the product convention.",
+      "hypotheses": "Lower triangular support makes inner indices below the column or above the row contribute zero. The two finite ranges cover every contributing index.",
+      "nonvacuity": "The Eulerian diagonal entries are one, so each squared row polynomial is monic. The first positive row polynomial is the argument itself.",
+      "quantifiers": "The polynomial is defined for every natural row and complex argument. The outer column runs from zero through the row, and the inner index runs from the column through the row.",
+      "scope_and_credit": "Both factors are the Eulerian triangle. Lemma Three dot One on page six gives the ordinary product and the conjecture on page eleven applies it to the Eulerian square.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth polynomial is one and has no zeros. Zero is a root of the first positive row, so the bound must allow equality.",
+      "clause": "universal-nonpositive-real-roots",
+      "conclusion": "Vanishing implies simultaneously that the imaginary part is zero and the real part is at most zero, as required by the source conjecture.",
+      "definitions": "A root is an argument at which the row polynomial vanishes. A zero imaginary part expresses realness and a nonpositive real part supplies the bound.",
+      "dependencies": "The conclusion uses the defined row polynomial and the standard real and imaginary parts of complex numbers. It relies on no assumed root count.",
+      "hypotheses": "Vanishing of the evaluated row polynomial is the antecedent. The argument ranges over the entire complex plane.",
+      "nonvacuity": "In row one the polynomial vanishes at the zero argument, so the universal implication describes actual zeros.",
+      "quantifiers": "The implication quantifies over all natural row indices and all complex arguments, covering every zero of every row polynomial.",
+      "scope_and_credit": "This is the Eulerian clause of Conjecture Four dot One by Jianxi Mao and Lijie Wang. The parallel Delannoy clause concerns a different matrix.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "91b317268e0913811d060932acfee226b806265601afa5fc4b2fd4447c537b0d",
+  "repository": "lean4human/L4H-20261211-224620-8B90-EulerianMatrixSquareNonpositiveRoots",
+  "reviewer_operation": "site-review--GKKhylWuUECt4qLxnySvvJIpXRTqj2UFmCUpmjfWuU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Mao and Wang define the Eulerian triangle on page ten and explicitly include its square in Conjecture Four dot One on page eleven. Lemma Three dot One on page six identifies the row generating polynomial of an ordinary triangular product. The anchors cover the descent count, boundaries, recurrence, ordinary square and the implication for every natural row and every complex zero. The natural product embedded in the complex numbers gives the intended coefficients. The separate Delannoy clause concerns a different matrix.",
+  "source_digest": "2918bec6ac29da2663ff22083b0fdeabf8b645ab513e6380159753ed7d57a0ef",
+  "target_id": "proposition"
+}

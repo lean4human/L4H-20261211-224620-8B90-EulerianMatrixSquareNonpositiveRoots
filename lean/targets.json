@@ -24,6 +24,30 @@
           "value": "这个猜想询问，对欧拉三角的每个行生成多项式施加欧拉变换后，所得多项式的根是否全为非正实数。"
         }
       },
+      "review": {
+        "boundary_cases": "Row zero gives the constant one, and positive rows have zero constant term. The first positive row is the polynomial given by the argument and has a zero at the origin.",
+        "correspondence": {
+          "conclusion": "For every such zero the imaginary part vanishes and the real part is at most zero. The bound includes the origin.",
+          "correspondence": "The natural recursion implements the recurrence and boundaries. The finite sums implement the ordinary square after embedding the natural products into complex coefficients.",
+          "definitions": "Page ten defines the Eulerian entries by descents and gives the recurrence and initial triangle. Lemma Three dot One on page six describes the ordinary triangular product and its row generating polynomials.",
+          "hypotheses": "Each row index is natural and each argument is complex. The antecedent is that the row polynomial vanishes at that argument.",
+          "reviewer": "site-review--GKKhylWuUECt4qLxnySvvJIpXRTqj2UFmCUpmjfWuU",
+          "scope": "The proposition covers the complete Eulerian matrix square clause. The Delannoy square and the question on general preservation by the Delannoy transformation have separate source coordinates.",
+          "source_statement": "Conjecture Four dot One on page eleven of the July 2026 preprint asserts real nonpositive zeros for the row generating functions of both matrix squares. The Eulerian clause is a separate universal assertion."
+        },
+        "dependencies": "The definition uses standard Mathlib natural numbers, finite sums, the natural embedding and complex numbers. It invokes no theorem proving the conjecture.",
+        "domains": "Matrix indices and entries are natural numbers. The polynomial is evaluated on complex numbers, and the real part is compared to zero in the real numbers.",
+        "evidence": {
+          "audit_sha256": "c2d6161b1cc34e7ace52893797df96c7896f48cf39e78954e05568096e9b3b49",
+          "owner_pull_request": 3,
+          "proposal_sha256": "91b317268e0913811d060932acfee226b806265601afa5fc4b2fd4447c537b0d"
+        },
+        "nonvacuity": "The Eulerian diagonal and the diagonal of its square consist of ones, giving the expected degrees. The zero argument in the first positive row realizes the antecedent.",
+        "preparer": "site-publication-7f5528f327f344a701a4bb3d08118ffabef542f3",
+        "reviewer": "site-review--GKKhylWuUECt4qLxnySvvJIpXRTqj2UFmCUpmjfWuU",
+        "source_sha256": "2918bec6ac29da2663ff22083b0fdeabf8b645ab513e6380159753ed7d57a0ef",
+        "target_digest": "7390df3b7fdb4d6929bf3c60a67055744f793875be6db586c4a21582de9d81ef"
+      },
       "source": {
         "authors": [
           "Jianxi Mao",
@@ -35,7 +59,7 @@
         "revision": "7f5528f327f344a701a4bb3d08118ffabef542f3",
         "sha256": "2918bec6ac29da2663ff22083b0fdeabf8b645ab513e6380159753ed7d57a0ef"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7390df3b7fdb4d6929bf3c60a67055744f793875be6db586c4a21582de9d81ef"
     }
   }

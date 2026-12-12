@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(A=(A(n,k))_{n,k\\ge 0}\\) be the classical Eulerian triangle. For \\(n\\ge 1\\) and \\(1\\le k\\le n\\), the entry \\(A(n,k)\\) counts the permutations \\(\\pi\\) of \\(\\{1,\\ldots,n\\}\\) with exactly \\(k-1\\) descents. A descent is an index \\(i\\) with \\(1\\le i<n\\) and \\(\\pi(i)>\\pi(i+1)\\).",
+      "id": "eulerian-counting-definition",
+      "lean_fragment": "  let eulerian : ℕ → ℕ → ℕ :=\n    Nat.rec (motive := fun _ => ℕ → ℕ)\n      (fun k => if k = 0 then 1 else 0)\n      (fun n previous k =>\n        if 1 ≤ k ∧ k ≤ n + 1 then\n          (n + 1 - k + 1) * previous (k - 1) + k * previous k\n        else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices \\(n\\) and \\(k\\) are nonnegative integers. The initial row has \\(A(0,0)=1\\) and \\(A(0,k)=0\\) for \\(k>0\\). For \\(n\\ge 1\\), set \\(A(n,0)=0\\) and \\(A(n,k)=0\\) for \\(k>n\\). On \\(n\\ge 1\\) and \\(1\\le k\\le n\\), the Eulerian counts satisfy",
+      "id": "eulerian-triangular-boundaries",
+      "lean_fragment": "  let eulerian : ℕ → ℕ → ℕ :=\n    Nat.rec (motive := fun _ => ℕ → ℕ)\n      (fun k => if k = 0 then 1 else 0)\n      (fun n previous k =>\n        if 1 ≤ k ∧ k ≤ n + 1 then\n          (n + 1 - k + 1) * previous (k - 1) + k * previous k\n        else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices \\(n\\) and \\(k\\) are nonnegative integers. The initial row has \\(A(0,0)=1\\) and \\(A(0,k)=0\\) for \\(k>0\\). For \\(n\\ge 1\\), set \\(A(n,0)=0\\) and \\(A(n,k)=0\\) for \\(k>n\\). On \\(n\\ge 1\\) and \\(1\\le k\\le n\\), the Eulerian counts satisfy\n\\[\nA(n,k)=(n-k+1)A(n-1,k-1)+kA(n-1,k).\n\\]",
+      "id": "eulerian-recurrence",
+      "lean_fragment": "    Nat.rec (motive := fun _ => ℕ → ℕ)\n      (fun k => if k = 0 then 1 else 0)\n      (fun n previous k =>\n        if 1 ≤ k ∧ k ≤ n + 1 then\n          (n + 1 - k + 1) * previous (k - 1) + k * previous k\n        else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(n\\ge 0\\), the row generating polynomial of the ordinary matrix product \\(A^2=AA\\) is\n\\[\nQ_n(z)=\\sum_{k=0}^{n}\\left(\\sum_{j=k}^{n} A(n,j)A(j,k)\\right) z^k.\n\\]",
+      "id": "ordinary-square-row-polynomial",
+      "lean_fragment": "  let rowPolynomial : ℕ → ℂ → ℂ := fun n z =>\n    Finset.sum (Finset.range (n + 1)) fun k =>\n      (Finset.sum (Finset.Icc k n) fun j => (Nat.cast (eulerian n j * eulerian j k) : ℂ)) * z ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every \\(n\\ge 0\\) and every \\(z\\in\\mathbb C\\), if \\(Q_n(z)=0\\), then \\(\\operatorname{Im}(z)=0\\) and \\(\\operatorname{Re}(z)\\le 0\\).",
+      "id": "universal-nonpositive-real-roots",
+      "lean_fragment": "  ∀ (n : ℕ) (z : ℂ), rowPolynomial n z = 0 → z.im = 0 ∧ z.re ≤ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7f5528f327f344a701a4bb3d08118ffabef542f3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition constructs the Eulerian triangle from its classical recurrence, evaluates the row polynomials of its ordinary square, and states the condition on every complex zero of every row.",
+      "credit": "Jianxi Mao and Lijie Wang posed the Eulerian matrix square clause in their July 2026 preprint The Narayana transformation.",
+      "motivation": "The authors found that the first thirty row generating polynomials of the Eulerian matrix square have all their zeros real. They ask whether every row of this square has only real nonpositive zeros.",
+      "statement": "Let \\(A=(A(n,k))_{n,k\\ge 0}\\) be the classical Eulerian triangle. For \\(n\\ge 1\\) and \\(1\\le k\\le n\\), the entry \\(A(n,k)\\) counts the permutations \\(\\pi\\) of \\(\\{1,\\ldots,n\\}\\) with exactly \\(k-1\\) descents. A descent is an index \\(i\\) with \\(1\\le i<n\\) and \\(\\pi(i)>\\pi(i+1)\\).\n\nFor \\(n\\ge 0\\), the row generating polynomial of the ordinary matrix product \\(A^2=AA\\) is\n\\[\nQ_n(z)=\\sum_{k=0}^{n}\\left(\\sum_{j=k}^{n} A(n,j)A(j,k)\\right) z^k.\n\\]\nProve that for every \\(n\\ge 0\\) and every \\(z\\in\\mathbb C\\), if \\(Q_n(z)=0\\), then \\(\\operatorname{Im}(z)=0\\) and \\(\\operatorname{Re}(z)\\le 0\\).",
+      "title": "Nonpositive roots of the Eulerian matrix square"
+    },
+    "zh": {
+      "contribution": "Lean 命题以经典递推构造欧拉三角，求值其普通矩阵平方的行生成多项式，并陈述每一行的所有复零点应满足的非正实根条件。",
+      "credit": "欧拉矩阵平方子句由 Jianxi Mao 和 Lijie Wang 在二〇二六年七月的预印本《The Narayana transformation》中提出。",
+      "motivation": "作者计算发现，欧拉矩阵平方的前三十个行生成多项式的零点均为实数，并进一步猜想每一行的全部零点都是非正实数。",
+      "statement": "设 \\(A=(A(n,k))_{n,k\\ge 0}\\) 为经典欧拉三角。对 \\(n\\ge 1\\) 及 \\(1\\le k\\le n\\)，条目 \\(A(n,k)\\) 等于集合 \\(\\{1,\\ldots,n\\}\\) 的排列中恰有 \\(k-1\\) 个下降的排列数。排列 \\(\\pi\\) 的一个下降是满足 \\(1\\le i<n\\) 且 \\(\\pi(i)>\\pi(i+1)\\) 的指标 \\(i\\)。\n\n对 \\(n\\ge 0\\)，普通矩阵乘积 \\(A^2=AA\\) 的第 \\(n\\) 行生成多项式为\n\\[\nQ_n(z)=\\sum_{k=0}^{n}\\left(\\sum_{j=k}^{n} A(n,j)A(j,k)\\right) z^k.\n\\]\n证明对每个 \\(n\\ge 0\\) 和每个 \\(z\\in\\mathbb C\\)，若 \\(Q_n(z)=0\\)，则 \\(\\operatorname{Im}(z)=0\\) 且 \\(\\operatorname{Re}(z)\\le 0\\)。",
+      "title": "欧拉矩阵平方的行多项式的非正实根"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224620-8B90-EulerianMatrixSquareNonpositiveRoots",
+  "review_scope": {
+    "boundary_cases": "Row zero gives the constant one, and positive rows have zero constant term. The first positive row is the polynomial given by the argument and has a zero at the origin.",
+    "correspondence": {
+      "conclusion": "For every such zero the imaginary part vanishes and the real part is at most zero. The bound includes the origin.",
+      "correspondence": "The natural recursion implements the recurrence and boundaries. The finite sums implement the ordinary square after embedding the natural products into complex coefficients.",
+      "definitions": "Page ten defines the Eulerian entries by descents and gives the recurrence and initial triangle. Lemma Three dot One on page six describes the ordinary triangular product and its row generating polynomials.",
+      "hypotheses": "Each row index is natural and each argument is complex. The antecedent is that the row polynomial vanishes at that argument.",
+      "reviewer": "site-review--GKKhylWuUECt4qLxnySvvJIpXRTqj2UFmCUpmjfWuU",
+      "scope": "The proposition covers the complete Eulerian matrix square clause. The Delannoy square and the question on general preservation by the Delannoy transformation have separate source coordinates.",
+      "source_statement": "Conjecture Four dot One on page eleven of the July 2026 preprint asserts real nonpositive zeros for the row generating functions of both matrix squares. The Eulerian clause is a separate universal assertion."
+    },
+    "dependencies": "The definition uses standard Mathlib natural numbers, finite sums, the natural embedding and complex numbers. It invokes no theorem proving the conjecture.",
+    "domains": "Matrix indices and entries are natural numbers. The polynomial is evaluated on complex numbers, and the real part is compared to zero in the real numbers.",
+    "nonvacuity": "The Eulerian diagonal and the diagonal of its square consist of ones, giving the expected degrees. The zero argument in the first positive row realizes the antecedent.",
+    "preparer": "site-publication-7f5528f327f344a701a4bb3d08118ffabef542f3",
+    "reviewer": "site-review--GKKhylWuUECt4qLxnySvvJIpXRTqj2UFmCUpmjfWuU",
+    "source_sha256": "2918bec6ac29da2663ff22083b0fdeabf8b645ab513e6380159753ed7d57a0ef",
+    "target_digest": "7390df3b7fdb4d6929bf3c60a67055744f793875be6db586c4a21582de9d81ef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jianxi Mao",
+      "Lijie Wang"
+    ],
+    "locator": "Section Four, page Eleven, Eulerian matrix square clause of Conjecture Four dot One. The Eulerian triangle is defined on page Ten.",
+    "path": "README.md",
+    "prior_credit": "Jianxi Mao and Lijie Wang posed this Eulerian matrix square conjecture in The Narayana transformation.",
+    "revision": "7f5528f327f344a701a4bb3d08118ffabef542f3",
+    "sha256": "2918bec6ac29da2663ff22083b0fdeabf8b645ab513e6380159753ed7d57a0ef"
+  },
+  "source_digest": "2918bec6ac29da2663ff22083b0fdeabf8b645ab513e6380159753ed7d57a0ef",
+  "sources": {
+    "README.md": {
+      "sha256": "2918bec6ac29da2663ff22083b0fdeabf8b645ab513e6380159753ed7d57a0ef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let eulerian : ℕ → ℕ → ℕ :=\n    Nat.rec (motive := fun _ => ℕ → ℕ)\n      (fun k => if k = 0 then 1 else 0)\n      (fun n previous k =>\n        if 1 ≤ k ∧ k ≤ n + 1 then\n          (n + 1 - k + 1) * previous (k - 1) + k * previous k\n        else 0)\n  let rowPolynomial : ℕ → ℂ → ℂ := fun n z =>\n    Finset.sum (Finset.range (n + 1)) fun k =>\n      (Finset.sum (Finset.Icc k n) fun j => (Nat.cast (eulerian n j * eulerian j k) : ℂ)) * z ^ k\n  ∀ (n : ℕ) (z : ℂ), rowPolynomial n z = 0 → z.im = 0 ∧ z.re ≤ 0\n",
+    "state": "preparing",
+    "target_digest": "7390df3b7fdb4d6929bf3c60a67055744f793875be6db586c4a21582de9d81ef"
+  },
+  "target_id": "proposition"
+}
