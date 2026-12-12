@@ -21,6 +21,26 @@ The indices \(n\) and \(k\) are nonnegative integers. The initial row has \(A(0,
 A(n,k)=(n-k+1)A(n-1,k-1)+kA(n-1,k).
 \]
 
+## Source attribution
+
+Authors: Jianxi Mao, Lijie Wang
+
+Location: Section Four, page Eleven, Eulerian matrix square clause of Conjecture Four dot One. The Eulerian triangle is defined on page Ten.
+
+Jianxi Mao and Lijie Wang posed this Eulerian matrix square conjecture in The Narayana transformation.
+
+Previous manuscript commit: `aeea5c9b0a94122646d13bddb53ee62fb9ce3191`
+
+## 中文题面
+
+设 \(A=(A(n,k))_{n,k\ge 0}\) 为经典欧拉三角。对 \(n\ge 1\) 及 \(1\le k\le n\)，条目 \(A(n,k)\) 等于集合 \(\{1,\ldots,n\}\) 的排列中恰有 \(k-1\) 个下降的排列数。排列 \(\pi\) 的一个下降是满足 \(1\le i<n\) 且 \(\pi(i)>\pi(i+1)\) 的指标 \(i\)。
+
+对 \(n\ge 0\)，普通矩阵乘积 \(A^2=AA\) 的第 \(n\) 行生成多项式为
+\[
+Q_n(z)=\sum_{k=0}^{n}\left(\sum_{j=k}^{n} A(n,j)A(j,k)\right) z^k.
+\]
+证明对每个 \(n\ge 0\) 和每个 \(z\in\mathbb C\)，若 \(Q_n(z)=0\)，则 \(\operatorname{Im}(z)=0\) 且 \(\operatorname{Re}(z)\le 0\)。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

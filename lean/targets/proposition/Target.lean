@@ -10,5 +10,5 @@ def wishpool_target_prop : Prop :=
         else 0)
   let rowPolynomial : ℕ → ℂ → ℂ := fun n z =>
     Finset.sum (Finset.range (n + 1)) fun k =>
-      (Finset.sum (Finset.Icc k n) fun j => (eulerian n j : ℂ) * (eulerian j k : ℂ)) * z ^ k
+      (Finset.sum (Finset.Icc k n) fun j => (↑(eulerian n j) : ℂ) * (↑(eulerian j k) : ℂ)) * z ^ k
   ∀ (n : ℕ) (z : ℂ), rowPolynomial n z = 0 → z.im = 0 ∧ z.re ≤ 0
