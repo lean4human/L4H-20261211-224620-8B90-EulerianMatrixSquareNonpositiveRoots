@@ -37,7 +37,7 @@ Location: Section Four, page Eleven, Eulerian matrix square clause of Conjecture
 
 Jianxi Mao and Lijie Wang posed this Eulerian matrix square conjecture in The Narayana transformation.
 
-Previous manuscript commit: `aeea5c9b0a94122646d13bddb53ee62fb9ce3191`
+Previous manuscript commit: `d6056c7483446f622fd9e3aee82bb38f9b02cae0`
 
 ## 中文题面
 
